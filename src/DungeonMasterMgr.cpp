@@ -552,7 +552,7 @@ void DungeonMasterMgr::LoadDungeonBossPool()
         std::string(
         "SELECT DISTINCT c.map, ct.entry, ct.name, ct.type, ct.minlevel, ct.maxlevel "
         "FROM creature_template ct "
-        "JOIN creature c ON c.id1 = ct.entry "
+        "JOIN creature c ON c.id = ct.entry "
         "LEFT JOIN creature_template_movement ctm ON ct.entry = ctm.CreatureId "
         "WHERE c.map IN (") + mapList + ") "
         "AND ct.`rank` IN (1, 2) "
@@ -702,7 +702,7 @@ void DungeonMasterMgr::LoadDungeonThemeProfiles()
     snprintf(query, sizeof(query),
         "SELECT c.map, ct.type, COUNT(*) "
         "FROM creature c "
-        "JOIN creature_template ct ON c.id1 = ct.entry "
+        "JOIN creature_template ct ON c.id = ct.entry "
         "LEFT JOIN creature_template_movement ctm ON ct.entry = ctm.CreatureId "
         "WHERE c.map IN (%s) "
         "AND ct.type > 0 AND ct.type <= 10 AND ct.type != 8 "
@@ -1601,7 +1601,7 @@ std::vector<SpawnPoint> DungeonMasterMgr::GetSpawnPointsForMap(uint32 mapId, Pos
         "SELECT c.position_x, c.position_y, c.position_z, c.orientation, "
         "COALESCE(ci.MechanicsMask, 0), ct.`rank`, ct.name "
         "FROM creature c "
-        "JOIN creature_template ct ON c.id1 = ct.entry "
+        "JOIN creature_template ct ON c.id = ct.entry "
         "LEFT JOIN creature_immunities ci ON ci.ID = ct.CreatureImmunitiesId "
         "WHERE c.map = %u "
         "AND COALESCE(ci.MechanicsMask, 0) > 0 "
